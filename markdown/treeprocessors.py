@@ -297,8 +297,7 @@ class InlineProcessor(Treeprocessor):
             return data, False, 0
 
         if not new_style:  # pragma: no cover
-            node = pattern.handleMatch(match)
-            start = match.start(0)
+            node, start, end = pattern.handleMatch(match, data)
             end = match.end(0)
 
         if node is None:
