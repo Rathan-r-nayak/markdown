@@ -71,7 +71,7 @@ class NormalizeWhitespace(Preprocessor):
         source = source.replace(util.STX, "").replace(util.ETX, "")
         source = source.replace("\r\n", "\n").replace("\r", "\n") + "\n\n"
         source = source.expandtabs(self.md.tab_length)
-        source = re.sub(r'(?<=\n) +\n', '\n', source)
+        source = re.sub(r'(?<=\n)[ ]+\n', '\n', source, count=100)
         return source.split('\n')
 
 
