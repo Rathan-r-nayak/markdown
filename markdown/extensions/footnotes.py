@@ -290,7 +290,7 @@ class FootnoteReferenceProcessor(ReferenceProcessor):
 class FootnoteBlockProcessor(BlockProcessor):
     """ Find footnote definitions and store for later use. """
 
-    RE = re.compile(r'^[ ]{0,3}\[\^([^\]]*)\]:[ ]*(.*)$', re.MULTILINE)
+    RE = re.compile(r'^[ ]{0,3}\[\^([^\]]+)\]:[ ]*(.*)$', re.MULTILINE)
 
     def __init__(self, footnotes: FootnoteExtension):
         super().__init__(footnotes.parser)
