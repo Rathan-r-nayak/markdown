@@ -187,9 +187,12 @@ class AttrListTreeprocessor(Treeprocessor):
         The `strict` argument controls whether to still assign `attrs` if there is a remaining `}`.
         """
         attrs, remainder = get_attrs_and_remainder(attrs_string)
+
+        # Only return remainder on error when strict; otherwise process attributes.
         if strict and remainder:
             return remainder
 
+        # When not strict, consume any valid attribute content even with trailing chars.
         for k, v in attrs:
             if k == '.':
                 # add to class
