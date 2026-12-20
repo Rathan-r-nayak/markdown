@@ -446,8 +446,8 @@ class FootnotePostTreeprocessor(Treeprocessor):
                     self.offset += 1
                 # Add all the new duplicate links.
                 el = list(li)[-1]
-                for link in links:
-                    el.append(link)
+                for sib_link in links:
+                    el.append(sib_link)
                 break
 
     def get_num_duplicates(self, li: etree.Element) -> int:
