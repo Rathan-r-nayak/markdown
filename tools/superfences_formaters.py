@@ -52,7 +52,9 @@ def get_frontmatter(text):
                 if frontmatter is None:
                     frontmatter = OrderedDict()
                 # If we didn't get a dictionary, we don't want this as it isn't front matter.
-                assert isinstance(frontmatter, (dict, OrderedDict)), TypeError
+                if not isinstance(frontmatter, (dict, OrderedDict)):
+                    yaml_okay = False
+                    frontmatter = OrderedDict()
             except Exception:
                 # We had a parsing error. This is not the YAML we are looking for.
                 yaml_okay = False
